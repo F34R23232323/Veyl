@@ -15,7 +15,7 @@ deno task feles-build build --phase after-mach
 
 The preview builder restores static page mounts, applies the browser startup hook needed for `about:hub`, copies the assets in `veyl-branding/`, sets Windows executable icon and version metadata, and creates `browser/application.ini` with Veyl's application name. The launcher passes this file with `-app`. Both scripts default to the isolated `veyl-next` preview. Close running Veyl previews before rebuilding because they share staged Runtime assets.
 
-This preview has automatic updates disabled. The preview builder suppresses Firefox's misleading update failure in the Privacy and security card when updates are disabled. Rebuild and restart the preview to receive that change; it cannot change the title of an already running window.
+This preview has automatic updates disabled. The preview builder replaces Firefox's misleading update failure in the Privacy and security card with a development-preview notice and a link to Veyl releases. Rebuild and restart the preview to receive that change; it cannot change the title of an already running window.
 
 ## Native release work
 

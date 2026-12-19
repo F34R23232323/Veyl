@@ -60,15 +60,47 @@ Get-ChildItem -LiteralPath $source -Force |
 # treats the failed check as a security warning even when updates are disabled.
 $privacyCard = Join-Path $target 'browser\chrome\browser\content\browser\preferences\widgets\security-privacy-card.mjs'
 $privacyCardSource = [IO.File]::ReadAllText($privacyCard)
-$updateGate = 'if (!lazy.AppConstants.MOZ_UPDATER) {'
-if (($privacyCardSource.Split([string[]]@($updateGate), [StringSplitOptions]::None)).Length -ne 3) {
-  throw 'Privacy card updater gate no longer matches the staged Runtime'
+$okStatusAnchor = '  #okUpdateStatus() {'
+$updateElementAnchor = '  buildUpdateElement() {'
+foreach ($anchor in @($okStatusAnchor, $updateElementAnchor)) {
+  if (($privacyCardSource.Split([string[]]@($anchor), [StringSplitOptions]::None)).Length -ne 2) {
+    throw "Privacy card anchor no longer matches the staged Runtime: $anchor"
+  }
 }
 $privacyCardSource = $privacyCardSource.Replace(
-  $updateGate,
-  'if (!lazy.AppConstants.MOZ_UPDATER || Services.prefs.getBoolPref("app.update.enabled", true) === false) {'
+  $okStatusAnchor,
+  $okStatusAnchor + "`n    if (!Services.prefs.getBoolPref('app.update.enabled', true)) return true;"
+)
+$privacyCardSource = $privacyCardSource.Replace(
+  $updateElementAnchor,
+  $updateElementAnchor + @'
+
+    if (!Services.prefs.getBoolPref("app.update.enabled", true)) {
+      return html`<li class="status-info">
+        <div>
+          <p data-l10n-id="security-privacy-status-veyl-preview-update-label"></p>
+          <moz-box-link
+            href="https://github.com/F34R23232323/Veyl/releases"
+            data-l10n-id="security-privacy-status-veyl-preview-update-button"
+          ></moz-box-link>
+        </div>
+      </li>`;
+    }
+'@
 )
 [IO.File]::WriteAllText($privacyCard, $privacyCardSource)
+$previewPreferences = Join-Path $target 'browser\localization\en-US\browser\preferences\preferences.ftl'
+$previewPreferencesSource = [IO.File]::ReadAllText($previewPreferences)
+if ($previewPreferencesSource.Contains('security-privacy-status-veyl-preview-update-label')) {
+  throw 'Preview update strings already exist in the staged Runtime'
+}
+$previewPreferencesSource += @'
+
+security-privacy-status-veyl-preview-update-label = Automatic updates are unavailable in this Veyl development preview.
+security-privacy-status-veyl-preview-update-button =
+  .label = Check Veyl releases
+'@
+[IO.File]::WriteAllText($previewPreferences, $previewPreferencesSource)
 foreach ($directory in 'moz-src', 'noraneko-devdir', 'installation_dir_layout') {
   New-Item -ItemType Junction -Path (Join-Path $target $directory) -Target (Join-Path $source $directory) | Out-Null
 }
