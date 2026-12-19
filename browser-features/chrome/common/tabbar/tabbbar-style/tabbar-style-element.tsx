@@ -7,6 +7,7 @@ import hideHorizontalTabbar from "./styles/hide-horizontal-tabbar.css?inline";
 import optimiseToVerticalTabbar from "./styles/optimise-vertical-tabbar.css?inline";
 import bottomOfNavigationToolbar from "./styles/bottom-of-navigation-toolbar.css?inline";
 import bottomOfWindow from "./styles/bottom-of-window.css?inline";
+import veylVerticalTabs from "./styles/veyl-vertical-tabs.css?inline";
 import type { TabbarPosition } from "../types.ts";
 
 export const TABBAR_MODIFY_CSS_ELEMENT_ID = "floorp-tabbar-modify-css";
@@ -20,15 +21,15 @@ export function getTabbarPositionCSS(
 ): string | null {
   switch (style) {
     case "hide-horizontal-tabbar":
-      return hideHorizontalTabbar;
+      return `${hideHorizontalTabbar}\n${veylVerticalTabs}`;
     case "optimise-to-vertical-tabbar":
-      return optimiseToVerticalTabbar;
+      return `${optimiseToVerticalTabbar}\n${veylVerticalTabs}`;
     case "bottom-of-navigation-toolbar":
-      return bottomOfNavigationToolbar;
+      return `${bottomOfNavigationToolbar}\n${veylVerticalTabs}`;
     case "bottom-of-window":
-      return bottomOfWindow;
+      return `${bottomOfWindow}\n${veylVerticalTabs}`;
     default:
-      return null;
+      return veylVerticalTabs;
   }
 }
 

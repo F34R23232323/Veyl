@@ -1,0 +1,121 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Veyl Windows release
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Release channel
+        type: choice
+        required: true
+        options: [stable, beta, nightly]
+      version:
+        description: Version (for example 1.0.0, 1.0.0-beta.1, or 1.0.0-nightly.1)
+        type: string
+        required: true
+      installer_run_id:
+        description: Workflow run containing a freshly built native Veyl installer
+        type: string
+        required: true
+      installer_artifact:
+        description: Exact artifact name containing the installer EXE
+        type: string
+        required: true
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: veyl-release-${{ inputs.channel }}-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - name: Validate release input
+        shell: pwsh
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          VERSION: ${{ inputs.version }}
+          RUN_ID: ${{ inputs.installer_run_id }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pattern = switch ($env:CHANNEL) {
+            stable { '^\d+\.\d+\.\d+$' }
+            beta { '^\d+\.\d+\.\d+-beta\.\d+$' }
+            nightly { '^\d+\.\d+\.\d+-nightly\.\d+$' }
+          }
+          if ($env:VERSION -cnotmatch $pattern) { throw "Version does not match $env:CHANNEL channel" }
+          if ($env:RUN_ID -notmatch '^[1-9][0-9]*$') { throw 'installer_run_id must be a positive run ID' }
+      - name: Bind installer to release source and refuse existing tags
+        uses: actions/github-script@v7
+        env:
+          RUN_ID: ${{ inputs.installer_run_id }}
+          VERSION: ${{ inputs.version }}
+        with:
+          script: |
+            const runId = Number(process.env.RUN_ID);
+            const { data: run } = await github.rest.actions.getWorkflowRun({
+              ...context.repo, run_id: runId,
+            });
+            if (run.head_sha !== context.sha || run.conclusion !== "success" ||
+                run.repository.full_name !== `${context.repo.owner}/${context.repo.repo}`) {
+              throw new Error("Installer run must succeed for this exact repository commit");
+            }
+            const tag = `v${process.env.VERSION}`;
+            try {
+              await github.rest.git.getRef({ ...context.repo, ref: `tags/${tag}` });
+              throw new Error(`Tag ${tag} already exists`);
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+      - name: Download the native installer artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.installer_artifact }}
+          run-id: ${{ inputs.installer_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/installer
+      - name: Verify the Veyl installer
+        id: verify
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+          INSTALLER_DIR: ${{ runner.temp }}/installer
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $expected = "Veyl-$env:VERSION-win-x64-installer.exe"
+          $files = @(Get-ChildItem -LiteralPath $env:INSTALLER_DIR -File -Recurse)
+          if ($files.Count -ne 1 -or $files[0].Name -cne $expected) {
+            throw "Artifact must contain exactly $expected"
+          }
+          $file = $files[0]
+          if ($file.Length -lt 1000000) { throw 'Installer is unexpectedly small' }
+          $info = $file.VersionInfo
+          if ($info.ProductName -notmatch 'Veyl' -or $info.FileDescription -notmatch 'Veyl' -or
+              $info.ProductName -match 'Floorp' -or $info.FileDescription -match 'Floorp') {
+            throw 'Installer PE metadata is not Veyl-branded'
+          }
+          $destination = Join-Path $env:RUNNER_TEMP $expected
+          Copy-Item -LiteralPath $file.FullName -Destination $destination
+          $hash = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash.ToLowerInvariant()
+          "sha256=$hash" >> $env:GITHUB_OUTPUT
+          "path=$destination" >> $env:GITHUB_OUTPUT
+      - name: Create a draft Veyl release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: Veyl ${{ inputs.version }}
+          draft: true
+          prerelease: ${{ inputs.channel != 'stable' }}
+          fail_on_unmatched_files: true
+          body: |
+            Channel: ${{ inputs.channel }}
+            Windows x64 installer SHA-256: `${{ steps.verify.outputs.sha256 }}`
+
+            Verify the installed application's native identity and launch behavior before publishing this draft.
+          files: ${{ steps.verify.outputs.path }}

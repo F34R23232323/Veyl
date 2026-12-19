@@ -44,10 +44,10 @@ function testVerticalPositionKeepsMovedWindowControlsVisible(): void {
 }
 
 function testDefaultPositionCss(): void {
-  assertEquals(
-    getTabbarPositionCSS("default"),
-    null,
-    "default position should not inject positional css",
+  const css = getTabbarPositionCSS("default");
+  assert(
+    css !== null && css.includes('#tabbrowser-tabs[orient="vertical"]'),
+    "default position should keep the native vertical tab styling",
   );
 }
 

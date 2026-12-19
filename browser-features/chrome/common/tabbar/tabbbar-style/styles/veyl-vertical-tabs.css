@@ -1,0 +1,48 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+
+/* Keep the tab row's geometry stable when its close button appears. */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([pinned]) .tab-content {
+  min-width: 0;
+  padding-inline: 10px !important;
+  gap: 8px;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([pinned]) .tab-label-container {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([pinned]) .tab-close-button {
+  display: flex !important;
+  visibility: visible !important;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0 !important;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([pinned]):is(:hover, [visuallyselected]) .tab-close-button {
+  opacity: 1;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-background {
+  border-radius: 9px !important;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:hover .tab-background {
+  transform: none !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[visuallyselected] .tab-background {
+  box-shadow: inset 2px 0 var(--tab-line-color, var(--lwt-tab-line-color, AccentColor)) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-background,
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-close-button {
+    transition: none;
+  }
+}
