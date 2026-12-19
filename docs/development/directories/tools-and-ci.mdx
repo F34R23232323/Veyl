@@ -1,0 +1,20 @@
+---
+title: "Tools & CI Directories"
+sidebar_label: "Tools & CI"
+floorp_commit: "17236d1ddbdd48b2779c884df6603e34a3d2bba9"
+generated: true
+---
+# Tools & CI Directories
+
+The root `deno.json` defines development, test, and documentation
+commands. `tools/feles-build.ts` is the entry point for development,
+staging, testing, and production builds. `tools/dev-tool.ts` manages
+local development processes and inspects the running browser.
+
+`tools/src/colocated_test_runner.ts` selects and runs browser tests.
+CI jobs live under `.github/workflows`, including the
+`.github/workflows/package.yml` packaging workflow and the
+`.github/workflows/docs_pipeline.yml` inventory and MDX checks.
+
+See the [command reference](../reference/command-reference.mdx) and
+[CI and testing reference](../reference/ci-test-reference.mdx) for commands.

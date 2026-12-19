@@ -1,0 +1,22 @@
+---
+title: "Bridge Directory"
+sidebar_label: "Bridge"
+floorp_commit: "17236d1ddbdd48b2779c884df6603e34a3d2bba9"
+generated: true
+---
+# Bridge Directory
+
+`bridge/startup/src/chrome_root.ts` chooses the loader for each launch
+mode. Development starts the HTTP feature loader. Browser test launches
+load the feature loader and have one window run the test entry point.
+Packaged launches load `chrome://noraneko/content/core.js`. The HTTP modes
+require the development-only loader preference.
+
+`bridge/loader-features/loader/index.ts` imports BrowserGlue and
+initializes browser chrome localization, loads enabled features, and
+initializes them around SessionStore startup. Features that depend on
+another feature's initialization can use `onModuleLoaded` from
+`bridge/loader-features/loader/modules-hooks.ts`.
+
+See the [architecture overview](../architecture-overview.mdx) for the
+relationship between the bridge and the other layers.

@@ -1,0 +1,24 @@
+---
+title: "Browser Features Catalog"
+sidebar_label: "Feature Catalog"
+floorp_commit: "d63287a47fedee13db50dd4da56798400da392c6"
+generated: true
+---
+# Browser Features Catalog
+
+This catalog is generated from loader-discovered chrome feature entrypoints, the settings route table, and BrowserGlue Window Actor registrations. It complements the directory deep dives by giving a feature-by-feature index.
+
+## Catalog Sections
+
+- [Common chrome features](chrome-common.mdx): 36 entries from `browser-features/chrome/common`.
+- [Static chrome features](chrome-static.mdx): 3 entries from `browser-features/chrome/static`.
+- [Settings page routes](settings-pages.mdx): 19 routes from `browser-features/pages-settings/src/App.tsx`.
+- [Window Actors](window-actors.mdx): 25 actors from `browser-features/modules/modules/BrowserGlue.sys.mts`.
+
+## How To Read This Catalog
+
+Use this section when you know the user-facing feature or integration point and need to find the owning source path. Use the directory pages when you need lifecycle, build, routing, or registration details.
+
+## Auto-Updated Nested Catalogs
+
+The nested common-feature and actor catalogs are generated from the same inventory. When a feature directory or BrowserGlue actor changes, assigned category tables and the uncategorized fallback lists update during the next docs-pipeline generation run.

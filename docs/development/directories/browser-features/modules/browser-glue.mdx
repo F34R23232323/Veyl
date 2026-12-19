@@ -1,0 +1,20 @@
+---
+title: "BrowserGlue & Window Actors"
+sidebar_label: "BrowserGlue"
+floorp_commit: "17236d1ddbdd48b2779c884df6603e34a3d2bba9"
+generated: true
+---
+# BrowserGlue & Window Actors
+
+`browser-features/modules/modules/BrowserGlue.sys.mts` defines
+`JS_WINDOW_ACTORS` and registers it with
+`ActorManagerParent.addJSWindowActors`. The startup loader imports
+BrowserGlue before initializing browser chrome features.
+
+When adding an actor, point the relevant parent or child entry to its
+module under `browser-features/modules/actors` and scope registration to
+the pages, frame types, and processes that use it. Review the existing
+configuration for the page before changing its actor registration.
+
+The [Window Actor catalog](../../../features/browser-features/window-actors.mdx)
+points to existing registrations.

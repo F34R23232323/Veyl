@@ -1,0 +1,21 @@
+---
+title: "Browser Features Overview"
+sidebar_label: "Overview"
+floorp_commit: "17236d1ddbdd48b2779c884df6603e34a3d2bba9"
+generated: true
+---
+# Browser Features Overview
+
+Most browser-specific code lives under `browser-features`. The target
+surface determines where changes belong.
+
+- Use [browser chrome](chrome/overview.mdx) for controls and behavior
+  in the browser window, such as the tab bar or sidebar.
+- Use [privileged modules](modules/overview.mdx) for Firefox services
+  and Window Actor endpoints.
+- Use [settings pages](pages-settings/overview.mdx) for controls in
+  `about:hub`. Other full-page UIs have their own packages, including
+  `browser-features/pages-welcome` and `browser-features/pages-newtab`.
+
+Use the [feature catalog](../../features/browser-features/overview.mdx)
+to find existing implementations.

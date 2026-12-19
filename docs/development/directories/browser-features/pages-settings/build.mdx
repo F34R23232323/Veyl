@@ -1,0 +1,21 @@
+---
+title: "Settings Pages Build"
+sidebar_label: "Build"
+floorp_commit: "17236d1ddbdd48b2779c884df6603e34a3d2bba9"
+generated: true
+---
+# Settings Pages Build
+
+`browser-features/pages-settings/vite.config.ts` builds the React
+settings app and emits its package manifest and font licenses. The
+page's build output is placed in `_dist` within its package.
+
+Use `deno task feles-build dev` from the repository root to exercise
+settings in Floorp. Use the colocated runner for settings regressions.
+
+```sh
+deno task test --near browser-features/pages-settings
+```
+
+See the [settings entry point and data flow](overview.mdx) and the
+[build command reference](../../../reference/command-reference.mdx).

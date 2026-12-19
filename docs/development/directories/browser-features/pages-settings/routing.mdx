@@ -1,0 +1,18 @@
+---
+title: "Settings Pages Routing"
+sidebar_label: "Routing"
+floorp_commit: "17236d1ddbdd48b2779c884df6603e34a3d2bba9"
+generated: true
+---
+# Settings Pages Routing
+
+`browser-features/pages-settings/src/main.tsx` seeds the memory router
+from the `about:hub` URL hash and defaults to `/overview/home`.
+`browser-features/pages-settings/src/App.tsx` defines lazy-loaded
+routes and compatibility redirects. It synchronizes navigation with
+the hash and moves focus to settings opened through a direct link.
+
+When adding or renaming a route, check sidebar and search links, hash
+navigation on reload, and redirects for existing links. See the
+[settings feature catalog](../../../features/browser-features/settings-pages.mdx)
+for route and source locations.

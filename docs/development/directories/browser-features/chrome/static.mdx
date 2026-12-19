@@ -1,0 +1,16 @@
+---
+title: "Static Chrome Features"
+sidebar_label: "Static"
+floorp_commit: "17236d1ddbdd48b2779c884df6603e34a3d2bba9"
+generated: true
+---
+# Static Chrome Features
+
+`browser-features/chrome/static/mod.ts` discovers the `index.ts` entry
+point in each static feature directory. The registry in
+`bridge/loader-features/loader/modules.ts` exposes these entries to the
+same loader that initializes common features.
+
+Restart the development browser when validating a change to a static
+feature. See the [static feature catalog](../../../features/browser-features/chrome-static.mdx)
+for entry points.

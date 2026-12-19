@@ -1,0 +1,17 @@
+---
+title: "Modules Overview"
+sidebar_label: "Overview"
+floorp_commit: "17236d1ddbdd48b2779c884df6603e34a3d2bba9"
+generated: true
+---
+# Modules Overview
+
+`browser-features/modules/modules` holds privileged Firefox ESM modules.
+The source extension for these modules is `.sys.mts`, and Gecko loads
+the packaged modules as `.sys.mjs`. Shared logic also lives in
+`browser-features/modules/common`.
+
+Window Actor implementations are under `browser-features/modules/actors`.
+See [BrowserGlue registration](browser-glue.mdx) for where to wire an
+actor and the [actor catalog](../../../features/browser-features/window-actors.mdx)
+for existing actors.
