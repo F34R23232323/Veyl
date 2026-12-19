@@ -21,8 +21,8 @@ Deno.test("release notes: existing-user notice appears once, never for new or co
   assert.equal(shouldShowReleaseNotesChoice("new", false, false), false);
 });
 
-Deno.test("release notes: only new profiles preselect support without applying it", () => {
-  assert.equal(initialReleaseNotesChoice("blocking", false, "new"), "support");
+Deno.test("release notes: new profiles keep protection enabled", () => {
+  assert.equal(initialReleaseNotesChoice("blocking", false, "new"), "blocking");
   assert.equal(effectiveReleaseNotesMode("support", false), "blocking");
   for (const audience of ["existing", null, "invalid"]) {
     assert.equal(
@@ -33,12 +33,13 @@ Deno.test("release notes: only new profiles preselect support without applying i
 });
 
 Deno.test("release notes: confirmed selections survive reopening setup", () => {
-  for (const mode of ["disabled", "blocking", "support"] as const) {
+  for (const mode of ["disabled", "blocking"] as const) {
     assert.equal(initialReleaseNotesChoice(mode, true, "new"), mode);
     assert.equal(initialReleaseNotesChoice(mode, true, "existing"), mode);
     assert.equal(effectiveReleaseNotesMode(mode, true), mode);
   }
   assert.equal(effectiveReleaseNotesMode("invalid", true), "blocking");
+  assert.equal(effectiveReleaseNotesMode("support", true), "blocking");
 });
 
 Deno.test("release notes: an absent new preference does not make an existing user new", () => {
@@ -70,7 +71,7 @@ Deno.test("release notes: development patch matches packaged Runtime changes", a
   assert.equal(development.replaceAll("\r\n", "\n"), expected);
 });
 
-Deno.test("release notes: snapshot channels never open the release blog", () => {
+Deno.test("release notes: stable channels link to Veyl releases", () => {
   for (const channel of ["daylight", "starlight"]) {
     for (
       const version of ["12.21.5", "12.21.5-daylight.1", "0.1.0-starlight.26"]
@@ -81,7 +82,7 @@ Deno.test("release notes: snapshot channels never open the release blog", () => 
   for (const channel of ["release", "beta", "default"]) {
     assert.equal(
       releaseNotesUrl(channel, "12.21.5"),
-      "https://blog.floorp.app/release/12.21.5",
+      "https://github.com/F34R23232323/Veyl/releases",
     );
   }
 });

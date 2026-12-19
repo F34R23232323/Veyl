@@ -1,39 +1,24 @@
-# Welcome to Floorp Contributing Guidelines
+# Contributing to Veyl
 
-Thank you for your interest!
+Thanks for helping improve Veyl. Open an issue in this repository for a reproducible bug or a focused feature proposal. Include the affected browser version, operating system, steps, expected behavior, and relevant logs or screenshots. Search existing issues first.
 
-First, please ask "how to contribute" in [GitHub Discussions](https://github.com/Floorp-Projects/Floorp/discussions/new?category=q-a) or [Floorp Projects Discord](https://floorp.app/discord) \
-It can be helpful if you are stuck, or for communication to start contributing.
+## Set up and check a change
 
-You might also find [this documentation](https://docs.floorp.app/docs/contributing/floorp) helpful.
+Use Deno 2 from the repository root:
 
-When you ask, make a discussion and make pull request, please use 5W1H as a reference for description.
+```sh
+deno install
+deno task feles-build dev
+deno task test --near path/to/changed/feature
+deno task test:host
+```
 
-1. Who
-2. When
-3. Where
-4. What
-5. How
-6. Why
+See [development documentation](../docs/README.md) for architecture and the full command reference. Keep privileged modules in `browser-features/modules`, window features in `browser-features/chrome`, and page UIs in their `browser-features/pages-*` package. Use explicit TypeScript types and place shared feature types in `types.ts`.
 
-e.g.
-1. NyanRus
-2. Two weeks ago
-3. src/apps/experiment/csk
-4. Custom Shortcut Keys
-5. wanted to improve User Experience with changing some UI
-6. that was inconvenient because too many information in screen
+For a pull request, explain the user-visible change, how you tested it, and any Runtime or packaging work it requires. Add a screenshot for interface changes. Keep Runtime changes as patches under `.github/patches/floorp-runtime/`; validate them against the pinned source commit in `floorp-runtime.lock.json`.
 
-Please add MPL 2.0 headers to new files you submit, where appropriate. For example, a PNG or JPEG would not require an individual notice. A sample of some headers is available at: https://www.mozilla.org/en-US/MPL/headers/.
+## Strings and attribution
 
-## Localization
+Update the source strings and their locale resources together. Preserve translation keys and preference names when changing only visible wording. Check both the settings and Welcome pages for product names.
 
-To translate Floorp into a language other than English (US), join the [Floorp Crowdin project](https://crowdin.com/project/floorp-browser), choose your language, and contribute translations there. These browser translations are synchronized through f18n-central; direct edits to generated locale files in this repository can be replaced by later synchronization.
-
-For English (US) wording improvements, see the [f18n-central English localization guide](https://github.com/Floorp-Projects/f18n-central#improving-the-english-us-localization). For new source strings or keys, check the [translation target manifest](../i18n/translation-targets.json) and coordinate changes to the corresponding Floorp source files so they remain consistent with source synchronization.
-
-For browser and documentation translation guidance, see [Contribute to Floorp](https://docs.floorp.app/docs/contributing/floorp#improve-translations).
-
-Thank you for reading. Have a nice day!
-
-*Updated from the original Noraneko Contribution Guidelines.*
+New source files should carry the applicable MPL 2.0 notice. Preserve Mozilla and Floorp copyright, license, and attribution notices in derived code. Product-facing Veyl text should describe Veyl accurately and link to this repository rather than upstream support channels.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <path d="M54 22h102l46 46v166H54z" fill="#E9EEF7" stroke="#303848" stroke-width="8"/>
+  <path d="M156 22v46h46" fill="none" stroke="#303848" stroke-width="8"/>
+  <rect x="77" y="126" width="102" height="46" rx="8" fill="#6453C7"/>
+  <text x="89" y="159" fill="white" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700">PDF</text>
+</svg>

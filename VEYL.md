@@ -1,15 +1,24 @@
-# Veyl on Floorp
+# Veyl build status
 
-This checkout tracks [Floorp](https://github.com/Floorp-Projects/Floorp) as `origin` and uses the Veyl artwork from `C:\TayCode\Browser\Veyl\branding`. The files copied into `veyl-branding/` are local build inputs, so the UI can build without depending on the other workspace.
+Veyl's interface, settings hub, Welcome page, new tab page, and About dialog are maintained in this repository. The current Windows preview is assembled from a pinned Firefox Runtime and local Veyl assets. It is intended for development and inspection.
 
-The shared welcome UI, custom About dialog, settings About page, and Firefox-style new tab header now use Veyl marks. `libs/ui/brand.tsx` retains its existing exported component name for compatibility with its callers.
+## Local preview
 
-A local preview is generated at `_dist/bin/veyl` by `tools/build-veyl-preview.ps1`. It copies the staged Runtime, replaces its loose branding resources and English brand strings, and sets the Windows executable icon and version metadata. Start it with `Start-Veyl.ps1`, which uses an isolated profile and disables updates. Install the local `rcedit` dependency under `.veyl-tools` before regenerating it. This preview still contains Floorp's compiled application identity and is not a distributable Veyl build.
+After building the browser assets and staging a compatible Runtime, run:
 
-The pinned Floorp Runtime source is checked out separately at `runtime-src/` with Veyl native branding prepared under `.github/assets/branding/veyl/`. That nested checkout is ignored by the UI repository so its large source tree is not accidentally added to a UI commit. A full native Runtime rebuild is still required.
+```powershell
+deno task feles-build build --phase before-mach
+deno task feles-build build --phase after-mach
+./tools/build-veyl-preview.ps1
+./Start-Veyl.ps1
+```
 
-## Runtime identity still required
+The preview builder restores static page mounts, applies the browser startup hook needed for `about:hub`, copies the assets in `veyl-branding/`, sets Windows executable icon and version metadata, and creates `browser/application.ini` with Veyl's application name. The launcher passes this file with `-app`. Both scripts default to the isolated `veyl-next` preview. Close running Veyl previews before rebuilding because they share staged Runtime assets.
 
-Floorp's executable name, app IDs, installer, operating-system icons, `chrome://branding` resources, profile directory, update endpoints, and service URLs are supplied by its separate Firefox Runtime and packaging pipeline. They still identify Floorp in this checkout. Prepare a Veyl Runtime fork and replace those resources before distributing or installing this as Veyl. Disable or redirect Floorp's update and telemetry endpoints as part of that work. Keep upstream license notices and attribution.
+This preview has automatic updates disabled. The preview builder suppresses Firefox's misleading update failure in the Privacy and security card when updates are disabled. Rebuild and restart the preview to receive that change; it cannot change the title of an already running window.
 
-The original asset descriptions and provenance are in `C:\TayCode\Browser\Veyl\branding\README.md`.
+## Native release work
+
+The preview still inherits its compiled application ID, updater configuration, and some service integration from the pinned Runtime. A distributable Veyl release requires native Runtime branding and rebuilt artifacts, including application identifiers, installer metadata, update endpoints, and operating system integration. The Runtime source commit is recorded in `floorp-runtime.lock.json`; cross-platform changes belong in `.github/patches/floorp-runtime/common/`.
+
+Veyl includes code derived from Mozilla Firefox and Floorp. Their license notices and source attribution remain part of the project. See [LICENSE](LICENSE).

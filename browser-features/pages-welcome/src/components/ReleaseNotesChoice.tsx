@@ -1,7 +1,7 @@
 import { Button } from "../../../../libs/ui/button.tsx";
 import { RadioCard } from "@chakra-ui/react";
 import { FloorpBrand } from "../../../../libs/ui/brand.tsx";
-import { SelectionBadge, SetupInfo } from "./SetupControls.tsx";
+import { SelectionBadge } from "./SetupControls.tsx";
 import styles from "../setup.module.css";
 import prompt from "./release-notes-prompt.module.css";
 import {
@@ -18,7 +18,6 @@ import {
   initialReleaseNotesChoice,
   RELEASE_NOTES_MODES,
   RELEASE_NOTES_PREFS,
-  RELEASE_NOTES_SUPPORT_URL,
   type ReleaseNotesMode,
 } from "../../../modules/common/release-notes.ts";
 
@@ -188,17 +187,6 @@ export function ReleaseNotesPrompt() {
                 </RadioCard.Item>
               ))}
             </RadioCard.Root>
-            <SetupInfo>
-              <strong>{t("setupV5.scopeTitle")}</strong>
-              <p>{t("releaseNotes.scope")}</p>
-              <a
-                href={RELEASE_NOTES_SUPPORT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t("releaseNotes.learnMore")}
-              </a>
-            </SetupInfo>
             <p className={styles.muted}>
               {choice.currentMode !== null && (
                 <>

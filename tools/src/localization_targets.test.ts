@@ -11,12 +11,7 @@ const NORANEKO_PAGE_PATH = resolveFromRoot(
 );
 const SETTINGS_LOCALES_PATH =
   "browser-features/pages-settings/src/lib/i18n/locales";
-const NORANEKO_KEYS = [
-  "communityCredit",
-  "description",
-  "logoAlt",
-  "repositoryLabel",
-] as const;
+const VEYL_ABOUT_KEYS = ["description", "repositoryLabel"] as const;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -67,14 +62,14 @@ Deno.test("About Dialog is an exact f18n file target", async () => {
   assert(isRecord(sourceLocale), "About Dialog source locale must parse");
 });
 
-Deno.test("Noraneko locale keys stay in parity", async () => {
+Deno.test("Veyl About locale keys stay in parity", async () => {
   const [enUS, jaJP] = await Promise.all([
     readNoranekoLocale("en-US"),
     readNoranekoLocale("ja-JP"),
   ]);
 
   assertEquals(Object.keys(enUS).sort(), Object.keys(jaJP).sort());
-  for (const key of NORANEKO_KEYS) {
+  for (const key of VEYL_ABOUT_KEYS) {
     assert(
       typeof enUS[key] === "string" && enUS[key].trim().length > 0,
       `en-US about.noraneko.${key} must be non-empty`,
@@ -86,7 +81,7 @@ Deno.test("Noraneko locale keys stay in parity", async () => {
   }
 });
 
-Deno.test("Noraneko page uses locale keys instead of raw visible text", async () => {
+Deno.test("Veyl About page uses locale keys instead of raw visible text", async () => {
   const source = await Deno.readTextFile(NORANEKO_PAGE_PATH);
   const legacyRawLiterals = [
     'alt="Browser Logo"',
@@ -98,7 +93,7 @@ Deno.test("Noraneko page uses locale keys instead of raw visible text", async ()
   for (const literal of legacyRawLiterals) {
     assert(!source.includes(literal), `raw literal remains: ${literal}`);
   }
-  for (const key of NORANEKO_KEYS) {
+  for (const key of VEYL_ABOUT_KEYS) {
     assert(
       source.includes(`t("about.noraneko.${key}")`),
       `Noraneko page must use about.noraneko.${key}`,

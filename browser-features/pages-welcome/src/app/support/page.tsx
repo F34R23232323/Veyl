@@ -3,10 +3,9 @@ import { RadioCard } from "@chakra-ui/react";
 import { useTranslation } from "react-i18next";
 import Navigation from "../../components/Navigation.tsx";
 import { useSetupReleaseNotesChoice } from "../../components/ReleaseNotesChoice.tsx";
-import { SelectionBadge, SetupInfo } from "../../components/SetupControls.tsx";
+import { SelectionBadge } from "../../components/SetupControls.tsx";
 import {
   RELEASE_NOTES_MODES,
-  RELEASE_NOTES_SUPPORT_URL,
 } from "../../../../modules/common/release-notes.ts";
 import styles from "../../setup.module.css";
 export default function SupportPage() {
@@ -47,18 +46,6 @@ export default function SupportPage() {
           </RadioCard.Item>
         ))}
       </RadioCard.Root>
-      <SetupInfo>
-        <strong>{t("setupV5.scopeTitle")}</strong>
-        <p>{t("releaseNotes.scope")}</p>
-        <a
-          className={styles.muted}
-          href={RELEASE_NOTES_SUPPORT_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {t("releaseNotes.learnMore")}
-        </a>
-      </SetupInfo>
       <p className={styles.muted}>{t("setupV5.supportNotice")}</p>
       {choice.error && (
         <p role="alert" className={styles.error}>{t("releaseNotes.error")}</p>

@@ -15,7 +15,7 @@ import {
 } from "../../../../modules/common/release-notes.ts";
 
 const MODE_PREF = "floorp.releaseNotes.mode";
-const MODES = ["disabled", "blocking", "support"] as const;
+const MODES = ["disabled", "blocking"] as const;
 type Mode = (typeof MODES)[number];
 
 export function ReleaseNotesSettings() {
@@ -91,19 +91,13 @@ export function ReleaseNotesSettings() {
             </label>
           ))}
         </fieldset>
-        <p className="text-sm text-base-content/70">
-          {t("updates.releaseNotes.supportMessage")}
-        </p>
-        <p className="text-sm text-base-content/70">
-          {t("updates.releaseNotes.scope")}
-        </p>
         <a
           href={RELEASE_NOTES_SUPPORT_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="text-primary underline underline-offset-4 text-sm"
         >
-          {t("updates.releaseNotes.learnMore")}
+          {t("updates.releaseNotes.title")}
         </a>
         {error && (
           <p role="alert" className="text-sm text-error">

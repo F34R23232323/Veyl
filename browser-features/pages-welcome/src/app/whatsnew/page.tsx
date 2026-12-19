@@ -15,7 +15,7 @@ export default function WhatsNewPage() {
     const previousTitle = document.title;
     document.title = t("whatsNew.documentTitle", {
       version,
-      defaultValue: "Floorp – What's New",
+      defaultValue: "Veyl – What's New",
     });
     return () => {
       document.title = previousTitle;
@@ -69,48 +69,11 @@ export default function WhatsNewPage() {
         <h2>{t("whatsNew.footer.follow")}</h2>
         <div className={styles.links}>
           <a
-            href="https://github.com/Floorp-Projects/Floorp"
+            href="https://github.com/F34R23232323/Veyl"
             target="_blank"
             rel="noopener noreferrer"
           >
             GitHub
-          </a>
-          <a
-            href="https://twitter.com/floorp_browser"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            X (Twitter)
-          </a>
-          <a
-            href="https://floorp.app/discord"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Discord
-          </a>
-        </div>
-        <div className={styles.links}>
-          <a
-            href="https://floorp.app/terms"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t("whatsNew.footer.terms")}
-          </a>
-          <a
-            href="https://floorp.app/privacy"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t("whatsNew.footer.privacy")}
-          </a>
-          <a
-            href="https://docs.floorp.app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t("whatsNew.footer.about")}
           </a>
         </div>
         <p>

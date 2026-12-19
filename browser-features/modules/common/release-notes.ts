@@ -1,7 +1,7 @@
 export const RELEASE_NOTES_SUPPORT_URL =
-  "https://blog.floorp.app/ja/notice/260913-operational-transparency/";
+  "https://github.com/F34R23232323/Veyl/releases";
 
-export const RELEASE_NOTES_MODES = ["disabled", "blocking", "support"] as const;
+export const RELEASE_NOTES_MODES = ["disabled", "blocking"] as const;
 export type ReleaseNotesMode = (typeof RELEASE_NOTES_MODES)[number];
 export const RELEASE_NOTES_PREFS = {
   mode: "floorp.releaseNotes.mode",
@@ -24,11 +24,9 @@ export function effectiveReleaseNotesMode(
 export function initialReleaseNotesChoice(
   mode: unknown,
   confirmed: boolean | null,
-  audience: string | null,
+  _audience: string | null,
 ): ReleaseNotesMode {
-  return !confirmed && audience === "new"
-    ? "support"
-    : effectiveReleaseNotesMode(mode, confirmed);
+  return effectiveReleaseNotesMode(mode, confirmed);
 }
 
 export function releaseNotesAudience(
@@ -49,8 +47,8 @@ export function shouldShowReleaseNotesChoice(
 
 export function releaseNotesUrl(
   channel: string,
-  version: string,
+  _version: string,
 ): string | null {
   if (channel === "daylight" || channel === "starlight") return null;
-  return `https://blog.floorp.app/release/${version}`;
+  return "https://github.com/F34R23232323/Veyl/releases";
 }

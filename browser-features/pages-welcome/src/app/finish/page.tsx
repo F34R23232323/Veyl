@@ -53,26 +53,12 @@ export default function FinishPage() {
         )}
         <div className={styles.links}>
           <a
-            href="https://docs.floorp.app/docs/features/"
+            href="https://github.com/F34R23232323/Veyl"
             target="_blank"
             rel="noopener noreferrer"
           >
             {t("finishPage.support")}
             <ExternalLink size={16} aria-hidden="true" />
-          </a>
-          <a
-            href="https://github.com/Floorp-Projects/Floorp"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub<ExternalLink size={16} aria-hidden="true" />
-          </a>
-          <a
-            href="https://twitter.com/floorp_browser"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            X<ExternalLink size={16} aria-hidden="true" />
           </a>
         </div>
       </section>

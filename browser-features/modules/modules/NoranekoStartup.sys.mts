@@ -17,6 +17,12 @@ import { launchDevPorts } from "../common/dev-port-offset.ts";
  * this launch resolve to the ports actually in use, not the base table. */
 const launchDevPort = launchDevPorts();
 
+// Older profiles may retain the upstream blog's ad exception. The Veyl UI
+// no longer offers that mode, so clear it before browser content starts.
+if (Services.prefs.getStringPref(RELEASE_NOTES_PREFS.mode, "blocking") === "support") {
+  Services.prefs.setStringPref(RELEASE_NOTES_PREFS.mode, "blocking");
+}
+
 // Floorp's mode-aware startup opens the versioned release notes. Firefox's
 // separate milestone-update page ignores that choice and can open a second tab.
 // Set the default before command-line startup; preserve explicit user overrides.

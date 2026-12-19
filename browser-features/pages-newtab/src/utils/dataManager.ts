@@ -81,10 +81,9 @@ const DEFAULT_SETTINGS: NewTabSettings = {
   },
   topSites: {
     pinned: [
-      { url: "https://www.cube-soft.jp/", title: "Cubesoft (Sponsor)" },
       {
-        url: "https://docs.floorp.app/docs/features/",
-        title: "Floorp Support",
+        url: "https://github.com/F34R23232323/Veyl",
+        title: "Veyl on GitHub",
       },
     ],
     blocked: [],
@@ -163,6 +162,15 @@ export async function getNewTabSettings(): Promise<NewTabSettings> {
       },
     };
 
+    // Drop only upstream's bundled promotional shortcuts from older profiles.
+    // Keep every site the user added or renamed.
+    mergedSettings.topSites.pinned = mergedSettings.topSites.pinned.filter(
+      (site: PinnedSite) =>
+        !(site.url === "https://www.cube-soft.jp/" &&
+          site.title === "Cubesoft (Sponsor)") &&
+        !(site.url === "https://docs.floorp.app/docs/features/" &&
+          site.title === "Floorp Support"),
+    );
     return mergedSettings;
   } catch (e) {
     console.error("Failed to load newtab settings:", e);

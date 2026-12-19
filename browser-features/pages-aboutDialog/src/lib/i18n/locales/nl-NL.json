@@ -1,6 +1,6 @@
 {
   "aboutDialog": {
-    "ariaLabel": "Over Floorp",
+    "ariaLabel": "Over Veyl",
     "version": "Versie",
     "channel": {
       "nightly": "Nachtelijke",
@@ -35,12 +35,12 @@
     },
     "links": {
       "releaseNotes": "Versie-informatie",
-      "help": "Floorp Help",
+      "help": "Veyl Help",
       "feedback": "Feedback geven",
       "licensing": "Licentie",
       "terms": "Gebruiksvoorwaarden",
       "privacy": "Privacy Beleid"
     },
-    "trademark": "Floorp is een handelsmerk in Japan."
+    "trademark": "Veyl is een handelsmerk in Japan."
   }
 }

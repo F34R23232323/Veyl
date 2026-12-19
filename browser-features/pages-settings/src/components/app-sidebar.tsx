@@ -116,7 +116,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     ...(isFloorpOSVisible
       ? [
         {
-          title: "Floorp OS",
+          title: "Veyl OS",
           url: "/features/floorp-os",
           icon: Cpu,
         },

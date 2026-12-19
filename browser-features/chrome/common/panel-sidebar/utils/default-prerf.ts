@@ -76,7 +76,7 @@ const defaultData: PanelSidebarData = {
     },
     {
       id: "default-panel-docs-floorp-app",
-      url: "https://docs.floorp.app/docs/features/",
+      url: "https://github.com/F34R23232323/Veyl",
       width: 0,
       icon: undefined,
       userContextId: undefined,

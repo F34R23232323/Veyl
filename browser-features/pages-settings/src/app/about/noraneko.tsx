@@ -56,12 +56,11 @@ export default function Page() {
               </p>
             </div>
             <p>{t("about.noraneko.description")}</p>
-            <p>{t("about.noraneko.communityCredit")}</p>
           </CardContent>
           <CardFooter>
             <Button asChild>
               <a
-                href="https://floorp.app"
+                href="https://github.com/F34R23232323/Veyl/releases"
                 className="flex items-center gap-2"
               >
                 {t("about.releaseNotes")}
@@ -98,7 +97,7 @@ export default function Page() {
             </Button>
             <Button asChild className="w-full">
               <a
-                href="https://github.com/Floorp-Projects/Floorp"
+                href="https://github.com/F34R23232323/Veyl"
                 className="flex items-center gap-2"
               >
                 <SiGithub className="size-4" />

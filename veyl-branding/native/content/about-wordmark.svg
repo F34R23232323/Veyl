@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 99">
+  <g transform="translate(0 0) scale(.19)">
+    <path fill="#8D79F7" d="M80 96h89l88 218-43 105L80 96Z"/>
+    <path fill="#6453C7" d="M343 96h89L298 419h-84l43-105L343 96Z"/>
+    <path fill="#5CCFE0" d="M343 96h44l-72 174-38-48 66-126Z"/>
+  </g>
+  <text x="104" y="72" fill="#E9EEF7" font-family="Segoe UI,Arial,sans-serif" font-size="69" font-weight="600">Veyl</text>
+</svg>
