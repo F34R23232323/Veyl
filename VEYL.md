@@ -17,6 +17,17 @@ The preview builder restores static page mounts, applies the browser startup hoo
 
 This preview has automatic updates disabled. The preview builder replaces Firefox's misleading update failure in the Privacy and security card with a development-preview notice and a link to Veyl releases. Rebuild and restart the preview to receive that change; it cannot change the title of an already running window.
 
+## Windows preview installer
+
+For a normal setup experience, build the portable preview stage and compile the experimental per-user installer:
+
+```powershell
+./tools/package-veyl-portable-preview.ps1
+./tools/package-veyl-preview-installer.ps1
+```
+
+The installer is `_dist/releases/Veyl-0.1.0-preview.1-win-x64-installer.exe`. It installs to `%LOCALAPPDATA%/Programs/Veyl Preview`, adds a Start Menu shortcut and an Apps & Features uninstall entry, and keeps browsing data in `%LOCALAPPDATA%/Veyl Preview/Profile`. Uninstalling leaves the profile so users can keep their data. This remains an **experimental preview**; its compiled Runtime still carries Floorp identity in some places, and users must download future versions manually. Publish it only with an explicit preview label and these limitations.
+
 ## Native release work
 
 The preview still inherits its compiled application ID, updater configuration, and some service integration from the pinned Runtime. A distributable Veyl release requires native Runtime branding and rebuilt artifacts, including application identifiers, installer metadata, update endpoints, and operating system integration. The Runtime source commit is recorded in `floorp-runtime.lock.json`; cross-platform changes belong in `.github/patches/floorp-runtime/common/`.
