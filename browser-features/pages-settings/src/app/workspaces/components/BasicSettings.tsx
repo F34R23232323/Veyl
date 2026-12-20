@@ -105,7 +105,7 @@ export function BasicSettings() {
         <CardHeader>
           <CardTitle>{t("workspaceRefresh.behavior")}</CardTitle>
           <a
-            href="https://docs.floorp.app/docs/features/workspaces"
+            href="https://github.com/F34R23232323/Veyl/blob/main/docs/development/features/browser-features/common/tabs-and-workspaces.mdx"
             target="_blank"
             rel="noopener noreferrer"
             className={styles.help}

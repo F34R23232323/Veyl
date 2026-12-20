@@ -38,7 +38,7 @@ export function Preferences() {
           </CardTitle>
           <div>
             <a
-              href="https://docs.floorp.app/docs/features/webapps"
+              href="https://github.com/F34R23232323/Veyl/blob/main/docs/development/features/browser-features/common/webapps-and-integration.mdx"
               target="_blank"
               className={`${styles.link} mt-3 text-sm`}
             >

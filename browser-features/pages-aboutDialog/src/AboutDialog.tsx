@@ -151,15 +151,7 @@ export function AboutDialog() {
       if (/a\d+$/.test(rawVersion)) setIsNightly(true);
       if (AppConstants.IS_ESR) setIsEsr(true);
 
-      if (
-        Services.prefs.getPrefType("app.releaseNotesURL.aboutDialog") !==
-        Services.prefs.PREF_INVALID
-      ) {
-        const url = Services.urlFormatter.formatURLPref(
-          "app.releaseNotesURL.aboutDialog",
-        );
-        if (url !== "about:blank") setReleaseNotesUrl(url);
-      }
+      setReleaseNotesUrl("https://github.com/F34R23232323/Veyl/releases");
 
       if (!AppConstants.MOZ_UPDATER) return;
 

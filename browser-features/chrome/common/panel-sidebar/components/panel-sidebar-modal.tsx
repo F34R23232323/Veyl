@@ -189,7 +189,7 @@ export class PanelSidebarAddModal {
         label: texts.url,
         value: globalThis.gBrowser.currentURI?.spec ?? "",
         required: true,
-        placeholder: "https://floorp.app",
+        placeholder: "https://github.com/F34R23232323/Veyl",
         when: { id: "type", value: "web" },
         onInput: (value: string) => {
           if (value) {

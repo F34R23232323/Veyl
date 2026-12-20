@@ -102,7 +102,7 @@ export function Tabbar() {
           <span className="text-sm">
             {t("design.verticalTabIsRemovedFromBrowser")}{" "}
             <a
-              href="https://docs.floorp.app/docs/features/tab-bar-layout"
+              href="https://github.com/F34R23232323/Veyl/blob/main/docs/development/features/browser-features/common/tabs-and-workspaces.mdx"
               target="_blank"
               className="text-[var(--link-text-color)] hover:underline inline-flex items-center gap-2"
             >
